@@ -1,0 +1,999 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElectrPro — Servicios Eléctricos Residenciales</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E59A1A',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#9C4000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE5617',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#865136',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBA98',
+        'light-on-secondary-container': '#7A472D',
+        'light-tertiary': '#006193',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007BB8',
+        'light-on-tertiary-container': '#FCFCFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#241914',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6CE',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE1',
+        'light-surface-container-high': '#F9E4DB',
+        'light-surface-container-highest': '#F3DED6',
+        'light-on-surface': '#241914',
+        'light-surface-variant': '#FBDCCF',
+        'light-on-surface-variant': '#574239',
+        'light-outline': '#8A7267',
+        'light-outline-variant': '#DDC1B4',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE6',
+        'light-inverse-primary': '#FFB692',
+        'dark-primary': '#FFB692',
+        'dark-on-primary': '#562000',
+        'dark-primary-container': '#E27131',
+        'dark-on-primary-container': '#140300',
+        'dark-secondary': '#FCB796',
+        'dark-on-secondary': '#4F250D',
+        'dark-secondary-container': '#6A3A21',
+        'dark-on-secondary-container': '#E9A685',
+        'dark-tertiary': '#92CCFF',
+        'dark-on-tertiary': '#003351',
+        'dark-tertiary-container': '#3898D8',
+        'dark-on-tertiary-container': '#000711',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110D',
+        'dark-on-background': '#F3DED6',
+        'dark-surface': '#1B110D',
+        'dark-surface-dim': '#1B110D',
+        'dark-surface-bright': '#433631',
+        'dark-surface-container-lowest': '#150C08',
+        'dark-surface-container-low': '#241914',
+        'dark-surface-container': '#281D18',
+        'dark-surface-container-high': '#332722',
+        'dark-surface-container-highest': '#3E322D',
+        'dark-on-surface': '#F3DED6',
+        'dark-surface-variant': '#574239',
+        'dark-on-surface-variant': '#DDC1B4',
+        'dark-outline': '#A58B80',
+        'dark-outline-variant': '#574239',
+        'dark-inverse-surface': '#F3DED6',
+        'dark-inverse-on-surface': '#3A2E28',
+        'dark-inverse-primary': '#A04100',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'circuit-flow': '2200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'circuit-flow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'circuit-flow': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Electric current flow along SVG circuit paths */
+    @keyframes circuitFlow {
+      0% { stroke-dashoffset: 180; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes circuitPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.22); }
+    }
+
+    @keyframes busbarSurge {
+      0% { transform: translateX(-120%); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(420%); opacity: 0; }
+    }
+
+    @keyframes sparkDraw {
+      0% { stroke-dashoffset: 48; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .animate-circuit-flow {
+      stroke-dasharray: 28 152;
+      animation: circuitFlow 2.2s linear infinite;
+    }
+
+    .animate-circuit-flow-slow {
+      stroke-dasharray: 40 140;
+      animation: circuitFlow 3.2s linear infinite;
+    }
+
+    .animate-circuit-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: circuitPulse 2s ease-in-out infinite;
+    }
+
+    .animate-busbar-surge {
+      animation: busbarSurge 2.8s linear infinite;
+    }
+
+    .animate-spark-draw {
+      stroke-dasharray: 48;
+      animation: sparkDraw 0.45s ease-out forwards;
+    }
+
+    /* Project card 2: Border circuit pulse on hover */
+    @keyframes borderPulseFlow {
+      0% { stroke-dashoffset: 1200; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .project-border-pulse {
+      stroke-dasharray: 140 1060;
+      stroke-dashoffset: 1200;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .group:hover .project-border-pulse {
+      opacity: 1;
+      animation: borderPulseFlow 2.2s linear infinite;
+    }
+
+    /* Project card 3: Oscilloscope wave stabilize on hover */
+    @keyframes oscWaveFlow {
+      0% { stroke-dashoffset: 320; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .osc-wave-active {
+      stroke-dasharray: 160 160;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .group:hover .osc-wave-active {
+      opacity: 1;
+      animation: oscWaveFlow 1.6s linear infinite;
+    }
+
+    /* Subtle technical blueprint grid background for hero accent */
+    .circuit-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(221, 193, 180, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(221, 193, 180, 0.28) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-circuit-flow,
+      .animate-circuit-flow-slow,
+      .animate-circuit-pulse,
+      .animate-busbar-surge,
+      .animate-spark-draw,
+      .group:hover .project-border-pulse,
+      .group:hover .osc-wave-active {
+        animation: none !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-surface">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b-[1.5px] border-light-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-18 py-3 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark with animated electric node -->
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">
+          <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center relative overflow-hidden">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="19" cy="5" r="2" fill="#E59A1A" class="animate-circuit-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight">ElectrPro</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#servicios" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Servicios</a>
+          <a href="#proyectos" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Proyectos</a>
+          <a href="#proceso" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Cómo trabajamos</a>
+          <a href="#contacto" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Contacto</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contacto" data-quote-mode="visit" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Agendar visita</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#contacto" data-quote-mode="quote" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Presupuesto</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO: Asymmetric Showcase -->
+      <section id="inicio" class="circuit-grid-bg border-b-[1.5px] border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin py-12 lg:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column: Value Proposition & Dual CTAs -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">TÉCNICOS MATRICULADOS · DISPONIBILIDAD HOY</span>
+              </span>
+
+              <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+                Instalaciones eléctricas seguras y precisas para tu hogar
+              </h1>
+
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Modernizamos tableros, iluminación LED y puestas a tierra en viviendas con diagnóstico claro, materiales certificados y garantía escrita.
+              </p>
+
+              <!-- Primary & Secondary Conversion CTAs -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <a href="#contacto" data-quote-mode="quote" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Solicitar presupuesto</span>
+                </a>
+
+                <!-- COMPONENT: button-with-icon -->
+                <a href="#contacto" data-quote-mode="visit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">bolt</span>
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Agendar visita técnica</span>
+                </a>
+              </div>
+
+              <!-- Compact Trust Specs -->
+              <div class="grid grid-cols-3 gap-gutter-md w-full pt-gutter-md border-t border-light-outline-variant">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums">220V · 63A</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Tableros domiciliarios</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums">&lt; 45 min</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Respuesta en zona</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums">24 meses</span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Garantía escrita</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Hero Photo + Animated SVG Circuit Frame -->
+            <div class="lg:col-span-6 relative">
+              <div class="relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-sm">
+                <!-- Animated Circuit Overlay Frame (Top-Right & Bottom-Left Traces) -->
+                <svg class="w-full h-7 pointer-events-none mb-1" viewBox="0 0 560 28" fill="none" aria-hidden="true">
+                  <path d="M8 14 H180 L196 4 H360 L376 14 H552" stroke="#DDC1B4" stroke-width="1.5"></path>
+                  <path d="M8 14 H180 L196 4 H360 L376 14 H552" stroke="#9C4000" stroke-width="2" stroke-linecap="round" class="animate-circuit-flow"></path>
+                  <circle cx="8" cy="14" r="3.5" fill="#E59A1A" class="animate-circuit-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+                  <circle cx="552" cy="14" r="3.5" fill="#9C4000" class="animate-circuit-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+                </svg>
+
+                <div class="relative overflow-hidden rounded-sm border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_kQGjE1j3-490SxRKnUryjYXHdn9w546QV8hRscez3F7Lo2QOI9ts1TxBImBo7voEXwcuYpV9jzKhd1Alrt36nf0EAqLnm8qSU7FEcz_DcFaavZJkX6_I-CIbHyPflaKoTzy413XVzfLCGvGxv9L9So-IEe_ZXt-CTM_sVxMIpuA_OPrmESrluWp6SPxRwYAbpX72AgTY7G4lipZd0kIKIECX8T2KOSVkc2cnUb5PvIVc9TbQ80UJxZzT0NeSi3Le" alt="Electricista matriculado de ElectrPro revisando un tablero residencial moderno" class="w-full h-[340px] sm:h-[400px] object-cover">
+                </div>
+
+                <!-- Bottom Live Circuit Telemetry Strip -->
+                <div class="mt-gutter-sm px-gutter-sm py-2 bg-light-surface-container-low rounded-sm border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">electric_meter</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface">INSPECCIÓN CON MULTÍMETRO DIGITAL</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums">50 Hz · OK</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICE PULSE STRIP: Animated Electric Busbar Divider -->
+      <section aria-label="Indicadores de circuito" class="bg-light-surface-container-low border-b-[1.5px] border-light-outline-variant overflow-hidden">
+        <div class="max-w-[1240px] mx-auto px-page-margin py-5 relative">
+          <!-- Flowing electric surge bar -->
+          <div class="w-full h-0.5 bg-light-outline-variant relative overflow-hidden mb-4">
+            <div class="w-1/4 h-full bg-light-primary animate-busbar-surge"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              </span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface">Normativa vigente</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Protección diferencial y térmica certificada</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+              </span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface">Presupuesto en el día</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Detalle claro de mano de obra y materiales</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home_repair_service</span>
+              </span>
+              <div>
+                <p class="font-body text-title-md text-light-on-surface">Trabajo limpio en tu hogar</p>
+                <p class="font-body text-label-sm text-light-on-surface-variant">Cuidado de paredes, muebles y terminaciones</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES SECTION -->
+      <section id="servicios" class="py-section border-b-[1.5px] border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-2xl">
+              <span class="font-mono text-mono-sm text-light-primary">SERVICIOS RESIDENCIALES</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                Soluciones eléctricas pensadas para la seguridad de tu casa
+              </h2>
+            </div>
+            <a href="#contacto" data-quote-mode="quote" class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-gutter-xs transition-colors duration-state-change">
+              <span>Consultar por otro trabajo</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 3-Column Equal Height Service Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Service Card 1: Tableros -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant hover:border-light-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change overflow-hidden">
+              <!-- Electric hover surge line -->
+              <span class="absolute top-0 left-0 right-0 h-0.5 bg-light-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-surface-enter origin-left" aria-hidden="true"></span>
+
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tableros y protecciones</h3>
+                    <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">220V · DISYUNTORES Y TÉRMICAS</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">electrical_services</span>
+                </header>
+
+                <div class="w-full h-44 rounded-sm overflow-hidden border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrANz0YVCGSNW4IKgFlghK2oMo6sEjZijM6-u-eoP6YR6WnUjmxa3KFRNPecdo1cNV9BwUa9F6jzluSPgsDN3zzWsJBpHS6a0X4gIkGX_B8g2_FLBbgw4TTM8MkljYKa1zU_SC7PIYusZliF0MTGdfTL35lS8-DYG_kbAsJZQDPU3H2IIL3jkgbrEG1JWE7GDIYwc26Xj9NqbnfalBaxWFdP8KCkbdgkvmibL4QssrSuqEu-a3Zxmkjo-fKkH8S_w_E" alt="Tablero eléctrico residencial moderno con térmicas y disyuntores ordenados" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter">
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Reemplazo de tableros antiguos, sectorización de circuitos de aire acondicionado y protección contra cortocircuitos.
+                </p>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">INSTALACIÓN EN 1 DÍA</span>
+                <a href="#contacto" data-service-pick="Tableros y protecciones" class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-1" data-design-text-token="label-lg">
+                  <span>Cotizar</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service Card 2: Iluminación LED -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant hover:border-light-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change overflow-hidden">
+              <span class="absolute top-0 left-0 right-0 h-0.5 bg-light-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-surface-enter origin-left" aria-hidden="true"></span>
+
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Iluminación LED hogar</h3>
+                    <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">INTERIOR · EXTERIOR · DIMMERS</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">lightbulb</span>
+                </header>
+
+                <div class="w-full h-44 rounded-sm overflow-hidden border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkYWtzlJvqc_rwB3Ea_LbBghcZsGQAOM8bFVNx6NhnXYeEqnc-eOq6JvdxA7DGZTqv1lhrHcXHjw-D5xZnpPJBd7Jzy7CIYj1Pr_S0h2Va_EWhLvOebJRsvsZKR6QykXpQT2zHaOJD0Po5khiduYn-bFxOdbGR_pW3Azft7IUQBdU0t00ZINdHv8Sx5wWlq0rjmowhh3WVY2DZ9OjjbuoigjkzvnD9VT5nP--RgsCFvrR1oIsuNIOrh1hHJzr-" alt="Sala residencial moderna con iluminación LED empotrada cálida" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-surface-enter">
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Colocación de luminarias, tiras LED, sensores de movimiento para accesos y cambio de llaves y tomas de diseño.
+                </p>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">AHORRO ENERGÉTICO</span>
+                <a href="#contacto" data-service-pick="Iluminación LED hogar" class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-1" data-design-text-token="label-lg">
+                  <span>Cotizar</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Service Card 3: Puesta a tierra y urgencias -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant hover:border-light-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change overflow-hidden">
+              <span class="absolute top-0 left-0 right-0 h-0.5 bg-light-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-surface-enter origin-left" aria-hidden="true"></span>
+
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Puesta a tierra y fallas</h3>
+                    <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">TELURÍMETRO · &lt; 10 OHM</p>
+                  </div>
+                  <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0" aria-hidden="true">sensors</span>
+                </header>
+
+                <!-- Technical Animated Circuit Schematic Box -->
+                <div class="w-full h-44 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant">DETECCIÓN DE FUGAS</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                  </div>
+                  <svg class="w-full h-16" viewBox="0 0 280 64" fill="none" aria-hidden="true">
+                    <path d="M12 32 H70 L88 12 L112 52 L136 12 L160 52 L178 32 H268" stroke="#DDC1B4" stroke-width="2"></path>
+                    <path d="M12 32 H70 L88 12 L112 52 L136 12 L160 52 L178 32 H268" stroke="#9C4000" stroke-width="2.5" stroke-linecap="round" class="animate-circuit-flow-slow"></path>
+                    <circle cx="12" cy="32" r="4" fill="#9C4000"></circle>
+                    <circle cx="268" cy="32" r="4" fill="#E59A1A" class="animate-circuit-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+                  </svg>
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-light-primary tabular-nums">
+                    <span>CONTINUIDAD: OK</span>
+                    <span>TIERRA: 4.2 Ω</span>
+                  </div>
+                </div>
+
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Localización de cortes o fugas a tierra sin picar de más, instalación de jabalina de cobre y recableado seguro.
+                </p>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">DIAGNÓSTICO PRECISO</span>
+                <a href="#contacto" data-service-pick="Puesta a tierra y fallas" class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-1" data-design-text-token="label-lg">
+                  <span>Cotizar</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS SHOWCASE -->
+      <section id="proyectos" class="py-section bg-light-surface-container-low border-b-[1.5px] border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm text-light-primary">TRABAJOS REALIZADOS</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Proyectos residenciales recientes
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- 1. Iluminación Residencial / LED (Efecto "Encendido de Luz") -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#contacto" data-service-pick="Iluminación LED hogar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      Iluminación residencial y LED
+                    </h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                      CASA UNIFAMILIAR · 18 CIRCUITOS DIMERIZABLES
+                    </p>
+                  </div>
+                  <!-- Decorative OFF -> ON Switch -->
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container text-light-on-surface-variant group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-300 shrink-0 font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+                    <span class="group-hover:hidden">OFF</span>
+                    <span class="hidden group-hover:inline">ON</span>
+                  </span>
+                </header>
+
+                <div class="relative w-full h-56 rounded-sm overflow-hidden border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYtMTK-UfmryerOfKuIc25bbh4vr0DzrKXTT7peGwmZ8L55T71YjlfBMXgG5vGbvuTTUJpYO7JFVZEI0dajQqUpgDoS8dLvsgh6K-evfR4OY_Dj4VuEWwY05ZIXdlcMMz5BeZgqnHxVpvNye65M9LSfRYfybqTZPFTk3PALCEx69kTPhYjlaEdSSY69Pao45vXFQHC7QqNWt7kCCDTCo-iSE2EmbUNrT-t-bGw15ZiZEgkgoSymeBE9K5CBxXF" alt="Cocina y comedor residencial con luminarias colgantes cálidas" class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-105 transition-all duration-500">
+                  <!-- Warm copper/gold lamp glow overlay -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen" style="background: radial-gradient(circle at 52% 28%, rgba(229, 154, 26, 0.55) 0%, rgba(190, 86, 23, 0.25) 38%, transparent 72%);"></div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Encendido limpio por escenas para cocina y living con luminarias colgantes, tiras LED y llaves de corte unificadas.
+              </p>
+            </a>
+
+            <!-- 2. Tableros Eléctricos y Protecciones (Efecto "Escáner Térmico / Flujo de Energía") -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#contacto" data-service-pick="Tableros y protecciones" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary overflow-hidden">
+              <!-- Animated SVG border current pulse on hover -->
+              <svg class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 320" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="397" height="317" rx="4" stroke="#9C4000" stroke-width="2.5" class="project-border-pulse"></rect>
+              </svg>
+
+              <div class="flex flex-col gap-gutter-md relative">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      Tableros y protecciones
+                    </h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                      DEPARTAMENTO · PROTECCIÓN DIFERENCIAL
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded bg-light-surface-container text-light-primary group-hover:bg-success group-hover:text-on-success transition-colors duration-300 shrink-0 font-mono text-mono-sm tabular-nums">
+                    <span class="group-hover:hidden">63A · 220V</span>
+                    <span class="hidden group-hover:inline">CIRCUITO PROTEGIDO · OK</span>
+                  </span>
+                </header>
+
+                <div class="relative w-full h-56 rounded-sm overflow-hidden border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrANz0YVCGSNW4IKgFlghK2oMo6sEjZijM6-u-eoP6YR6WnUjmxa3KFRNPecdo1cNV9BwUa9F6jzluSPgsDN3zzWsJBpHS6a0X4gIkGX_B8g2_FLBbgw4TTM8MkljYKa1zU_SC7PIYusZliF0MTGdfTL35lS8-DYG_kbAsJZQDPU3H2IIL3jkgbrEG1JWE7GDIYwc26Xj9NqbnfalBaxWFdP8KCkbdgkvmibL4QssrSuqEu-a3Zxmkjo-fKkH8S_w_E" alt="Tablero eléctrico residencial ordenado con térmicas y disyuntores" class="w-full h-full object-cover grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-500">
+                  <!-- Subtle cool neutral tint in rest state that clears on hover -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-light-tertiary/10 opacity-100 group-hover:opacity-0 transition-opacity duration-500"></div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty relative" data-design-text-token="body-md">
+                Adecuación integral de tablero seccional con protector de alta y baja tensión para heladera, caldera y equipos de trabajo.
+              </p>
+            </a>
+
+            <!-- 3. Puesta a Tierra y Detección de Fallas (Efecto "Osciloscopio / Diagnóstico") -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#contacto" data-service-pick="Puesta a tierra y fallas" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      Puesta a tierra y detección de fallas
+                    </h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                      PROTOCOLO TELURÍMETRO · JABALINA COBRE
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container text-light-on-surface-variant group-hover:text-light-on-surface transition-colors duration-300 shrink-0 font-mono text-mono-sm tabular-nums">
+                    <span class="w-2 h-2 rounded-full bg-light-outline group-hover:bg-success group-hover:animate-pulse transition-colors" aria-hidden="true"></span>
+                    <span class="group-hover:hidden">ESPERA · 0.0 Ω</span>
+                    <span class="hidden group-hover:inline text-success font-semibold">4.2 Ω · ESTABLE</span>
+                  </span>
+                </header>
+
+                <!-- Oscilloscope / Diagnostic Panel -->
+                <div class="w-full h-56 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                    <span>OSCILOSCOPIO DE LÍNEA</span>
+                    <span class="group-hover:text-light-primary transition-colors">50 Hz · SINUSOIDAL</span>
+                  </div>
+
+                  <svg class="w-full h-24" viewBox="0 0 360 80" fill="none" aria-hidden="true">
+                    <!-- Grid reference lines -->
+                    <line x1="0" y1="40" x2="360" y2="40" stroke="#DDC1B4" stroke-width="1" stroke-dasharray="4 4"></line>
+                    <!-- Rest state: flat / static gray wave -->
+                    <path d="M8 40 H90 L110 38 L130 42 L150 40 H352" stroke="#8A7267" stroke-width="2" class="opacity-100 group-hover:opacity-20 transition-opacity duration-300"></path>
+                    <!-- Hover state: stabilized live sine wave -->
+                    <path d="M8 40 C 32 10, 56 10, 80 40 C 104 70, 128 70, 152 40 C 176 10, 200 10, 224 40 C 248 70, 272 70, 296 40 C 320 10, 344 10, 352 40" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" class="osc-wave-active"></path>
+                    <circle cx="352" cy="40" r="4" fill="#8A7267" class="group-hover:fill-success transition-colors"></circle>
+                  </svg>
+
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                    <span class="group-hover:hidden">LECTURA EN REPOSO</span>
+                    <span class="hidden group-hover:inline text-light-primary">SEÑAL LIMPIA · SIN FUGAS</span>
+                    <span>TIERRA &lt; 10 Ω</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Medición de resistencia a tierra y diagnóstico de descargas o disparos intempestivos sin picar paredes de más.
+              </p>
+            </a>
+
+            <!-- 4. Iluminación Exterior / Fotocélula (Efecto "Día a Noche") -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#contacto" data-service-pick="Iluminación LED hogar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 class="font-body text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-state-change" data-design-text-token="title-lg">
+                      Iluminación exterior con fotocélula
+                    </h3>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">
+                      EXTERIOR · IP65 · SENSOR CREPUSCULAR
+                    </p>
+                  </div>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container text-light-on-surface-variant group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-300 shrink-0 font-mono text-mono-sm">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_twilight</span>
+                    <span class="group-hover:hidden">DÍA · ESPERA</span>
+                    <span class="hidden group-hover:inline">FOTOCÉLULA · ON</span>
+                  </span>
+                </header>
+
+                <div class="relative w-full h-56 rounded-sm overflow-hidden border border-light-outline-variant">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDByvgxLA1-pO1PVhDzNyNUXVznsG0askBIrVZf5lFhaPiigyeCUOzqPbIddvuz-1r7ggN583GV5RwdrMl9MXv8nUu_DoUwE0JQj4IY6WbN2PzSq9igOxwICRF5zdIMWkFzQ1GU_i1n64k5aEfnrMOtz-WrDm7HSqrWy4xhSqzBSFKqqhaMHdN7a4kEJHghd1QQT70zYiHvuZI9mioPZjpoLtVXTrtWUCYLs98buZ50gqEH4F7dhKA9a3J-uQRkEL24tz4j" alt="Fachada residencial y sendero de jardín con apliques exteriores" class="w-full h-full object-cover grayscale contrast-125 brightness-105 group-hover:grayscale-0 group-hover:brightness-50 group-hover:contrast-125 transition-all duration-500">
+                  <!-- Dusk light-point ignition overlay (mix-blend-screen) -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen" style="background: radial-gradient(circle at 26% 48%, rgba(229, 154, 26, 0.85) 0%, rgba(190, 86, 23, 0.35) 18%, transparent 38%), radial-gradient(circle at 72% 46%, rgba(229, 154, 26, 0.85) 0%, rgba(190, 86, 23, 0.35) 18%, transparent 38%), radial-gradient(circle at 48% 82%, rgba(229, 154, 26, 0.75) 0%, rgba(190, 86, 23, 0.28) 20%, transparent 42%);"></div>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Circuito independiente para jardín y cochera con encendido automático al caer la tarde y cañería sellada contra humedad.
+              </p>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS SECTION: Animated 3-Step Circuit Flow -->
+      <section id="proceso" class="py-section border-b-[1.5px] border-light-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-mono text-mono-sm text-light-primary">FLUJO DE TRABAJO</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              Tres pasos simples desde tu consulta hasta la entrega
+            </h2>
+          </div>
+
+          <div class="relative">
+            <!-- Animated Horizontal Circuit Connector (Desktop) -->
+            <svg class="hidden md:block w-full h-8 mb-2" viewBox="0 0 1100 32" fill="none" aria-hidden="true">
+              <line x1="60" y1="16" x2="1040" y2="16" stroke="#DDC1B4" stroke-width="2"></line>
+              <line x1="60" y1="16" x2="1040" y2="16" stroke="#9C4000" stroke-width="2.5" stroke-linecap="round" class="animate-circuit-flow"></line>
+              <circle cx="60" cy="16" r="5" fill="#9C4000"></circle>
+              <circle cx="550" cy="16" r="5" fill="#E59A1A" class="animate-circuit-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+              <circle cx="1040" cy="16" r="5" fill="#9C4000"></circle>
+            </svg>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+              <div class="bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <!-- COMPONENT: badge-numeric -->
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary">
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">MISMO DÍA</span>
+                </div>
+                <h3 class="font-body text-title-lg text-light-on-surface">Diagnóstico o visita</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Nos cuentas qué necesitas o agendamos una visita técnica para medir cargas y revisar el estado real de la instalación.
+                </p>
+              </div>
+
+              <div class="bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <!-- COMPONENT: badge-numeric -->
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary">
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">SIN SORPRESAS</span>
+                </div>
+                <h3 class="font-body text-title-lg text-light-on-surface">Presupuesto cerrado</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Recibes un detalle por escrito con materiales normalizados, plazo de obra y valor final antes de empezar.
+                </p>
+              </div>
+
+              <div class="bg-light-surface-container-low border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <!-- COMPONENT: badge-numeric -->
+                  <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary">
+                    <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">GARANTÍA 24M</span>
+                </div>
+                <h3 class="font-body text-title-lg text-light-on-surface">Ejecución y prueba</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Realizamos la instalación, probamos disyuntores y puesta a tierra delante tuyo y entregamos garantía escrita.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT & QUOTE / TECHNICAL VISIT FORM -->
+      <section id="contacto" class="py-section bg-light-surface-container-low">
+        <div class="max-w-[1240px] mx-auto px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Info -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-primary">CONTACTO DIRECTO</span>
+                <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+                  Solicita tu presupuesto o agenda una visita técnica
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Respondemos en menos de 30 minutos en horario operativo para coordinar tu presupuesto sin cargo o visita a domicilio.
+                </p>
+              </div>
+
+              <div class="bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">call</span>
+                  <div>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">Teléfono y WhatsApp</p>
+                    <p class="font-mono text-mono-md text-light-on-surface tabular-nums">+54 11 4520-8810</p>
+                  </div>
+                </div>
+                <div class="border-t border-light-outline-variant pt-gutter-md flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">schedule</span>
+                  <div>
+                    <p class="font-body text-label-sm text-light-on-surface-variant">Horario de atención residencial</p>
+                    <p class="font-body text-body-md text-light-on-surface">Lunes a sábado · 08:00 a 20:00 hs</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="lg:col-span-7 bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg sm:p-gutter-xl">
+              <!-- Mode Switcher: Presupuesto vs Visita Técnica -->
+              <div class="flex flex-col sm:flex-row gap-gutter-sm p-1 bg-light-surface-container-low border border-light-outline-variant rounded mb-gutter-lg" role="tablist" aria-label="Tipo de solicitud">
+                <button type="button" id="tab-quote" role="tab" aria-selected="true" class="flex-1 px-gutter-md py-2 rounded font-body text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                  Solicitar presupuesto
+                </button>
+                <button type="button" id="tab-visit" role="tab" aria-selected="false" class="flex-1 px-gutter-md py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  Agendar visita técnica
+                </button>
+              </div>
+
+              <form id="electrpro-form" class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <!-- COMPONENT: input-field-text -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nombre completo</span>
+                    <input type="text" required placeholder="Ej: Martín González" class="w-full rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+                  </label>
+
+                  <!-- COMPONENT: input-field-icon -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Teléfono / WhatsApp</span>
+                    <div class="relative flex items-center">
+                      <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">call</span>
+                      <input type="tel" required placeholder="+54 9 11 4520-8810" inputmode="tel" class="w-full rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+                    </div>
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs w-full">
+                    <span class="font-body text-label-lg text-light-on-surface">Servicio que necesitas</span>
+                    <select id="service-select" class="w-full rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+                      <option value="Tableros y protecciones">Tableros y protecciones</option>
+                      <option value="Iluminación LED hogar">Iluminación LED hogar</option>
+                      <option value="Puesta a tierra y fallas">Puesta a tierra y fallas</option>
+                      <option value="Recableado integral de vivienda">Recableado integral de vivienda</option>
+                      <option value="Otro trabajo eléctrico">Otro trabajo eléctrico</option>
+                    </select>
+                  </label>
+
+                  <label id="visit-date-wrapper" class="hidden flex-col gap-gutter-xs w-full">
+                    <span class="font-body text-label-lg text-light-on-surface">Franja horaria preferida</span>
+                    <select class="w-full rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none transition-colors duration-state-change">
+                      <option value="Mañana (08:30 - 12:30)">Mañana (08:30 - 12:30)</option>
+                      <option value="Tarde (13:30 - 18:00)">Tarde (13:30 - 18:00)</option>
+                      <option value="Lo antes posible">Lo antes posible</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs w-full">
+                  <span class="font-body text-label-lg text-light-on-surface">Breve descripción del trabajo</span>
+                  <textarea rows="3" placeholder="Cuéntanos qué sucede o qué quieres instalar en tu casa..." class="w-full rounded border-[1.5px] border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-0 focus:outline-none transition-colors duration-state-change"></textarea>
+                </label>
+
+                <div class="pt-gutter-xs flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">RESPUESTA EN &lt; 30 MIN</span>
+                  <!-- COMPONENT: button-primary -->
+                  <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                    <span id="submit-btn-label" class="font-body text-label-lg" data-design-text-token="label-lg">Enviar solicitud</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Energized Confirmation State -->
+              <div id="form-success" class="hidden flex-col items-start gap-gutter-md p-gutter-lg bg-light-surface-container-low border-[1.5px] border-light-primary rounded">
+                <div class="flex items-center gap-gutter-sm">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="14" r="13" stroke="#9C4000" stroke-width="2"></circle>
+                    <path d="M8 14.5L12 18.5L20 10" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-spark-draw"></path>
+                  </svg>
+                  <h3 class="font-body text-title-lg text-light-on-surface">Solicitud recibida</h3>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Un técnico matriculado de ElectrPro se pondrá en contacto contigo en menos de 30 minutos para confirmar los detalles.
+                </p>
+                <button type="button" id="reset-form-btn" class="font-body text-label-lg text-light-primary hover:underline">
+                  Enviar otra consulta
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-light-surface border-t-[1.5px] border-light-outline-variant py-gutter-xl">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface">ElectrPro</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">· Electricidad Residencial</span>
+        </div>
+        <p class="font-body text-label-sm text-light-on-surface-variant text-balance">
+          Instalaciones domiciliarias seguras · Garantía escrita de 24 meses
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabQuote = document.getElementById('tab-quote');
+      var tabVisit = document.getElementById('tab-visit');
+      var visitWrapper = document.getElementById('visit-date-wrapper');
+      var submitLabel = document.getElementById('submit-btn-label');
+      var serviceSelect = document.getElementById('service-select');
+      var form = document.getElementById('electrpro-form');
+      var successBox = document.getElementById('form-success');
+      var resetBtn = document.getElementById('reset-form-btn');
+
+      function setMode(mode) {
+        if (mode === 'visit') {
+          tabVisit.setAttribute('aria-selected', 'true');
+          tabQuote.setAttribute('aria-selected', 'false');
+          tabVisit.className = 'flex-1 px-gutter-md py-2 rounded font-body text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          tabQuote.className = 'flex-1 px-gutter-md py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          visitWrapper.classList.remove('hidden');
+          visitWrapper.classList.add('flex');
+          submitLabel.textContent = 'Agendar visita técnica';
+        } else {
+          tabQuote.setAttribute('aria-selected', 'true');
+          tabVisit.setAttribute('aria-selected', 'false');
+          tabQuote.className = 'flex-1 px-gutter-md py-2 rounded font-body text-label-lg bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          tabVisit.className = 'flex-1 px-gutter-md py-2 rounded font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          visitWrapper.classList.add('hidden');
+          visitWrapper.classList.remove('flex');
+          submitLabel.textContent = 'Solicitar presupuesto';
+        }
+      }
+
+      tabQuote.addEventListener('click', function () { setMode('quote'); });
+      tabVisit.addEventListener('click', function () { setMode('visit'); });
+
+      document.querySelectorAll('[data-quote-mode]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          setMode(el.getAttribute('data-quote-mode'));
+        });
+      });
+
+      document.querySelectorAll('[data-service-pick]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var val = el.getAttribute('data-service-pick');
+          if (serviceSelect && val) {
+            serviceSelect.value = val;
+          }
+          setMode('quote');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        successBox.classList.add('flex');
+      });
+
+      resetBtn.addEventListener('click', function () {
+        form.reset();
+        successBox.classList.add('hidden');
+        successBox.classList.remove('flex');
+        form.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>
