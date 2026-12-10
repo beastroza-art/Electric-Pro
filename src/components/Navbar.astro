@@ -1,0 +1,81 @@
+---
+import Button from './Button.astro';
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandName?: string;
+}
+
+const { brandName = 'ElectrPro' } = Astro.props;
+
+// Lista tipada de enlaces del menú (si agregas uno aquí, aparece solo en el header)
+const navLinks: NavLink[] = [
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Cómo trabajamos', href: '#proceso' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<header class="sticky top-0 z-30 bg-light-surface border-b-[1.5px] border-light-outline-variant">
+  <div class="max-w-[1240px] mx-auto px-page-margin py-3 flex items-center justify-between gap-gutter-lg">
+    <!-- Logo con pulso eléctrico animado -->
+    <a
+      href="#inicio"
+      class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded"
+    >
+      <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center relative overflow-hidden">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <circle
+            cx="19"
+            cy="5"
+            r="2"
+            fill="#E59A1A"
+            class="animate-circuit-pulse"
+          ></circle>
+        </svg>
+      </span>
+      <span class="font-headline text-headline-md text-light-on-surface tracking-tight">
+        {brandName}
+      </span>
+    </a>
+
+    <!-- Enlaces de navegación generados con .map() -->
+    <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-xl">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-150"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Composición: Navbar reutiliza nuestro componente <Button /> -->
+    <div class="flex items-center gap-gutter-sm">
+      <Button
+        href="#contacto"
+        variant="secondary"
+        quoteMode="visit"
+        class="hidden sm:inline-flex !px-gutter-md !py-2"
+      >
+        Agendar visita
+      </Button>
+      <Button href="#contacto" variant="primary" quoteMode="quote">
+        Presupuesto
+      </Button>
+    </div>
+  </div>
+</header>

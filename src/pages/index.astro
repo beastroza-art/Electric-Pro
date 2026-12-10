@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Button from "../components/Button.astro";
+
+// Definimos un tipo de TypeScript para las especificaciones del Hero
+interface TrustSpec {
+  value: string;
+  label: string;
+  highlight?: boolean;
+}
+
+const brandName = "ElectrPro";
+const isAvailableToday = true;
+
+const trustSpecs: TrustSpec[] = [
+  { value: "220V · 63A", label: "Tableros domiciliarios" },
+  { value: "< 45 min", label: "Respuesta en zona" },
+  { value: "24 meses", label: "Garantía escrita" },
+  { value: "+450", label: "Hogares atendidos", highlight: true },
+];
+---
+
+<BaseLayout title={`${brandName} — Servicios Eléctricos Residenciales`}>
+  <Navbar brandName={brandName} />
+
+  <main class="flex-1">
+    <!-- HERO: Diseño asimétrico en 12 columnas (6 texto + 6 visual) -->
+    <section
+      id="inicio"
+      class="circuit-grid-bg border-b-[1.5px] border-light-outline-variant"
+    >
+      <div class="max-w-[1240px] mx-auto px-page-margin py-12 lg:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Columna izquierda: Propuesta de valor, botones y métricas -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <!-- Badge dinámico con operador ternario -->
+            <span
+              role="status"
+              class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface"
+            >
+              <span
+                class:list={[
+                  "w-2 h-2 rounded-full",
+                  isAvailableToday ? "bg-success" : "bg-warning",
+                ]}
+                aria-hidden="true"
+              ></span>
+              <span class="font-mono text-mono-sm">
+                {isAvailableToday
+                  ? "TÉCNICOS MATRICULADOS · DISPONIBILIDAD HOY"
+                  : "TÉCNICOS MATRICULADOS · AGENDA ABIERTA"}
+              </span>
+            </span>
+
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Instalaciones eléctricas seguras y precisas para tu hogar
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Modernizamos tableros, iluminación LED y puestas a tierra en viviendas
+              con diagnóstico claro, materiales certificados y garantía escrita.
+            </p>
+
+            <!-- Botones reutilizables <Button /> -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <Button href="#contacto" variant="primary" quoteMode="quote">
+                Solicitar presupuesto
+              </Button>
+              <Button
+                href="#contacto"
+                variant="secondary"
+                icon="bolt"
+                quoteMode="visit"
+              >
+                Agendar visita técnica
+              </Button>
+            </div>
+
+            <!-- Lista de métricas generada con .map() -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md w-full pt-gutter-md border-t border-light-outline-variant">
+              {trustSpecs.map((spec) => (
+                <div class="flex flex-col gap-gutter-xs">
+                  <span
+                    class:list={[
+                      "font-mono text-mono-md tabular-nums",
+                      spec.highlight ? "text-accent" : "text-light-primary",
+                    ]}
+                  >
+                    {spec.value}
+                  </span>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">
+                    {spec.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Columna derecha: Foto del tablero + Circuito SVG animado -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-sm">
+              <!-- Trazo de circuito animado -->
+              <svg
+                class="w-full h-7 pointer-events-none mb-1"
+                viewBox="0 0 560 28"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 14 H180 L196 4 H360 L376 14 H552"
+                  stroke="#DDC1B4"
+                  stroke-width="1.5"
+                ></path>
+                <path
+                  d="M8 14 H180 L196 4 H360 L376 14 H552"
+                  stroke="#9C4000"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  class="animate-circuit-flow"
+                ></path>
+                <circle
+                  cx="8"
+                  cy="14"
+                  r="3.5"
+                  fill="#E59A1A"
+                  class="animate-circuit-pulse"
+                ></circle>
+                <circle
+                  cx="552"
+                  cy="14"
+                  r="3.5"
+                  fill="#9C4000"
+                  class="animate-circuit-pulse"
+                ></circle>
+              </svg>
+
+              <div class="relative overflow-hidden rounded-sm border border-light-outline-variant">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrB_kQGjE1j3-490SxRKnUryjYXHdn9w546QV8hRscez3F7Lo2QOI9ts1TxBImBo7voEXwcuYpV9jzKhd1Alrt36nf0EAqLnm8qSU7FEcz_DcFaavZJkX6_I-CIbHyPflaKoTzy413XVzfLCGvGxv9L9So-IEe_ZXt-CTM_sVxMIpuA_OPrmESrluWp6SPxRwYAbpX72AgTY7G4lipZd0kIKIECX8T2KOSVkc2cnUb5PvIVc9TbQ80UJxZzT0NeSi3Le"
+                  alt="Electricista matriculado de ElectrPro revisando un tablero residencial moderno"
+                  class="w-full h-[340px] sm:h-[400px] object-cover"
+                />
+              </div>
+
+              <!-- Barra inferior de telemetría -->
+              <div class="mt-gutter-sm px-gutter-sm py-2 bg-light-surface-container-low rounded-sm border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span
+                    class="material-symbols-outlined text-title-md text-light-primary"
+                    aria-hidden="true"
+                  >
+                    electric_meter
+                  </span>
+                  <span class="font-mono text-mono-sm text-light-on-surface">
+                    INSPECCIÓN CON MULTÍMETRO DIGITAL
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">
+                  50 Hz · OK
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

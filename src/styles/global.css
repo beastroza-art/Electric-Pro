@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/*
+ * Design Tokens de ElectrPro en Tailwind CSS v4
+ * Cada variable dentro de @theme genera automáticamente clases utilitarias:
+ * - --color-light-primary  -> bg-light-primary, text-light-primary, border-light-primary
+ * - --font-headline        -> font-headline
+ * - --spacing-gutter-md    -> gap-gutter-md, p-gutter-md
+ */
+@theme {
+  /* Colores semánticos */
+  --color-accent: #E59A1A;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+
+  /* Paleta modo claro */
+  --color-light-primary: #9C4000;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #BE5617;
+  --color-light-on-primary-container: #FFFBFF;
+  --color-light-secondary: #865136;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFBA98;
+  --color-light-on-secondary-container: #7A472D;
+  --color-light-tertiary: #006193;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-error: #BA1A1A;
+  --color-light-surface: #FFF8F6;
+  --color-light-on-surface: #241914;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF1EB;
+  --color-light-surface-container: #FFEAE1;
+  --color-light-surface-container-high: #F9E4DB;
+  --color-light-on-surface-variant: #574239;
+  --color-light-outline: #8A7267;
+  --color-light-outline-variant: #DDC1B4;
+
+  /* Paleta modo oscuro (lista para un futuro reto) */
+  --color-dark-primary: #FFB692;
+  --color-dark-on-primary: #562000;
+  --color-dark-surface: #1B110D;
+  --color-dark-on-surface: #F3DED6;
+  --color-dark-surface-container-low: #241914;
+  --color-dark-outline-variant: #574239;
+
+  /* Tipografías */
+  --font-display: "Alata", sans-serif;
+  --font-headline: "Alata", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  /* Escala tipográfica */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -1px;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+
+  --text-headline-md: 26px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.2px;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 17px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 26px;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 23px;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--font-weight: 500;
+
+  /* Espaciados */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Bordes redondeados */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Fondo de grilla técnica tipo plano eléctrico */
+.circuit-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(221, 193, 180, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221, 193, 180, 0.28) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Animaciones de circuitos eléctricos */
+@keyframes circuitFlow {
+  0% { stroke-dashoffset: 180; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes circuitPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@keyframes busbarSurge {
+  0% { transform: translateX(-120%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(420%); opacity: 0; }
+}
+
+@keyframes sparkDraw {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes borderPulseFlow {
+  0% { stroke-dashoffset: 1200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes oscWaveFlow {
+  0% { stroke-dashoffset: 320; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-circuit-flow {
+  stroke-dasharray: 28 152;
+  animation: circuitFlow 2.2s linear infinite;
+}
+
+.animate-circuit-flow-slow {
+  stroke-dasharray: 40 140;
+  animation: circuitFlow 3.2s linear infinite;
+}
+
+.animate-circuit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: circuitPulse 2s ease-in-out infinite;
+}
+
+.animate-busbar-surge {
+  animation: busbarSurge 2.8s linear infinite;
+}
+
+.animate-spark-draw {
+  stroke-dasharray: 48;
+  animation: sparkDraw 0.45s ease-out forwards;
+}
+
+.project-border-pulse {
+  stroke-dasharray: 140 1060;
+  stroke-dashoffset: 1200;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.group:hover .project-border-pulse {
+  opacity: 1;
+  animation: borderPulseFlow 2.2s linear infinite;
+}
+
+.osc-wave-active {
+  stroke-dasharray: 160 160;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.group:hover .osc-wave-active {
+  opacity: 1;
+  animation: oscWaveFlow 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-circuit-flow,
+  .animate-circuit-flow-slow,
+  .animate-circuit-pulse,
+  .animate-busbar-surge,
+  .animate-spark-draw,
+  .group:hover .project-border-pulse,
+  .group:hover .osc-wave-active {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

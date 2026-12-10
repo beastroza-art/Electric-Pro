@@ -1,0 +1,52 @@
+---
+// Un "Union Type" en TypeScript limita los valores permitidos:
+// solo aceptamos 'primary' o 'secondary' (si escribes otra cosa, TS avisa).
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  icon?: string;
+  quoteMode?: 'quote' | 'visit';
+  class?: string;
+}
+
+// Desestructuración con valores por defecto (JavaScript moderno):
+// si quien usa <Button> no pasa variant, toma 'primary' automáticamente.
+const {
+  href,
+  variant = 'primary',
+  icon,
+  quoteMode,
+  class: extraClass = '',
+} = Astro.props;
+
+// Objeto que asocia cada variante con sus clases de Tailwind
+const variantStyles = {
+  primary:
+    'bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container',
+  secondary:
+    'bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low',
+};
+---
+
+<a
+  href={href}
+  data-quote-mode={quoteMode}
+  class:list={[
+    'inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]',
+    variantStyles[variant],
+    extraClass,
+  ]}
+>
+  {/* Renderizado condicional con &&: solo dibuja el ícono si "icon" existe */}
+  {icon && (
+    <span
+      class="material-symbols-outlined text-title-md text-light-primary"
+      aria-hidden="true"
+    >
+      {icon}
+    </span>
+  )}
+  <span class="font-body text-label-lg">
+    <slot />
+  </span>
+</a>
