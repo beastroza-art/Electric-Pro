@@ -1,0 +1,28 @@
+---
+interface Props {
+  brandName?: string;
+}
+
+const { brandName = 'ElectrPro' } = Astro.props;
+---
+
+<footer class="bg-light-surface border-t-[1.5px] border-light-outline-variant py-gutter-xl">
+  <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-sm">
+      <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+          bolt
+        </span>
+      </span>
+      <span class="font-headline text-title-lg text-light-on-surface">
+        {brandName}
+      </span>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant">
+        · Electricidad Residencial
+      </span>
+    </div>
+    <p class="font-body text-label-sm text-light-on-surface-variant text-balance">
+      Instalaciones domiciliarias seguras · Garantía escrita de 24 meses
+    </p>
+  </div>
+</footer>

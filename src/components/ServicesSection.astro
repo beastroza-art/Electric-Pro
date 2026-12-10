@@ -1,0 +1,158 @@
+---
+import { trustHighlights, services } from '../data/landing';
+---
+
+<!-- TIRA DE CONFIANZA: Barra eléctrica animada + 3 diferenciales -->
+<section
+  aria-label="Indicadores de circuito"
+  class="bg-light-surface-container-low border-b-[1.5px] border-light-outline-variant overflow-hidden"
+>
+  <div class="max-w-[1240px] mx-auto px-page-margin py-5 relative">
+    <!-- Barra animada de flujo eléctrico -->
+    <div class="w-full h-0.5 bg-light-outline-variant relative overflow-hidden mb-4">
+      <div class="w-1/4 h-full bg-light-primary animate-busbar-surge"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+      {trustHighlights.map((item) => (
+        <div class="flex items-center gap-gutter-md">
+          <span class="w-9 h-9 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
+              {item.icon}
+            </span>
+          </span>
+          <div>
+            <p class="font-body text-title-md text-light-on-surface">{item.title}</p>
+            <p class="font-body text-label-sm text-light-on-surface-variant">
+              {item.subtitle}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN DE SERVICIOS -->
+<section id="servicios" class="py-section border-b-[1.5px] border-light-outline-variant">
+  <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-sm max-w-2xl">
+        <span class="font-mono text-mono-sm text-light-primary">
+          SERVICIOS RESIDENCIALES
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+          Soluciones eléctricas pensadas para la seguridad de tu casa
+        </h2>
+      </div>
+      <a
+        href="#contacto"
+        data-quote-mode="quote"
+        class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-gutter-xs transition-colors duration-150"
+      >
+        <span>Consultar por otro trabajo</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    </div>
+
+    <!-- Tarjetas generadas dinámicamente desde src/data/landing.ts -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+      {services.map((service) => (
+        <article class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant hover:border-light-primary rounded p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-150 overflow-hidden">
+          <!-- Línea superior que se energiza al pasar el mouse -->
+          <span
+            class="absolute top-0 left-0 right-0 h-0.5 bg-light-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+            aria-hidden="true"
+          ></span>
+
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-lg text-light-on-surface">
+                  {service.title}
+                </h3>
+                <p class="font-mono text-mono-sm text-light-primary">
+                  {service.spec}
+                </p>
+              </div>
+              <span
+                class="material-symbols-outlined text-title-lg text-light-primary shrink-0"
+                aria-hidden="true"
+              >
+                {service.icon}
+              </span>
+            </header>
+
+            {/* Renderizado condicional: foto o diagrama técnico SVG */}
+            {service.visualType === 'image' && service.imageUrl ? (
+              <div class="w-full h-44 rounded-sm overflow-hidden border border-light-outline-variant">
+                <img
+                  src={service.imageUrl}
+                  alt={service.imageAlt ?? service.title}
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+              </div>
+            ) : (
+              <div class="w-full h-44 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                    DETECCIÓN DE FUGAS
+                  </span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+                </div>
+                <svg class="w-full h-16" viewBox="0 0 280 64" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 32 H70 L88 12 L112 52 L136 12 L160 52 L178 32 H268"
+                    stroke="#DDC1B4"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 32 H70 L88 12 L112 52 L136 12 L160 52 L178 32 H268"
+                    stroke="#9C4000"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    class="animate-circuit-flow-slow"
+                  ></path>
+                  <circle cx="12" cy="32" r="4" fill="#9C4000"></circle>
+                  <circle
+                    cx="268"
+                    cy="32"
+                    r="4"
+                    fill="#E59A1A"
+                    class="animate-circuit-pulse"
+                  ></circle>
+                </svg>
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-primary tabular-nums">
+                  <span>CONTINUIDAD: OK</span>
+                  <span>TIERRA: 4.2 Ω</span>
+                </div>
+              </div>
+            )}
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              {service.description}
+            </p>
+          </div>
+
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">
+              {service.footerTag}
+            </span>
+            <a
+              href="#contacto"
+              data-service-pick={service.servicePick}
+              class="font-body text-label-lg text-light-primary hover:text-light-primary-container inline-flex items-center gap-1"
+            >
+              <span>Cotizar</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                bolt
+              </span>
+            </a>
+          </footer>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

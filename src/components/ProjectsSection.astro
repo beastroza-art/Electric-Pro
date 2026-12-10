@@ -1,0 +1,193 @@
+---
+import { projects } from '../data/landing';
+---
+
+<!-- GALERÍA DE PROYECTOS CON EFECTOS INTERACTIVOS AL HOVER -->
+<section
+  id="proyectos"
+  class="py-section bg-light-surface-container-low border-b-[1.5px] border-light-outline-variant"
+>
+  <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-sm max-w-2xl">
+      <span class="font-mono text-mono-sm text-light-primary">
+        TRABAJOS REALIZADOS
+      </span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+        Proyectos residenciales recientes
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      {projects.map((project) => (
+        <a
+          href="#contacto"
+          data-service-pick={project.servicePick}
+          class="group relative bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary overflow-hidden"
+        >
+          {/* Efecto especial solo para la tarjeta de tableros: pulso en el borde */}
+          {project.effect === 'circuit-border' && (
+            <svg
+              class="pointer-events-none absolute inset-0 w-full h-full"
+              preserveAspectRatio="none"
+              viewBox="0 0 400 320"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                x="1.5"
+                y="1.5"
+                width="397"
+                height="317"
+                rx="4"
+                stroke="#9C4000"
+                stroke-width="2.5"
+                class="project-border-pulse"
+              ></rect>
+            </svg>
+          )}
+
+          <div class="flex flex-col gap-gutter-md relative">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-body text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors duration-150">
+                  {project.title}
+                </h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">
+                  {project.subtitle}
+                </p>
+              </div>
+
+              <!-- Badge de estado que cambia al pasar el mouse (group-hover) -->
+              <span
+                class:list={[
+                  'inline-flex items-center gap-1.5 px-2.5 py-1 rounded transition-colors duration-300 shrink-0 font-mono text-mono-sm tabular-nums',
+                  project.effect === 'circuit-border'
+                    ? 'bg-light-surface-container text-light-primary group-hover:bg-success group-hover:text-on-success'
+                    : project.effect === 'oscilloscope'
+                      ? 'bg-light-surface-container text-light-on-surface-variant group-hover:text-light-on-surface'
+                      : 'bg-light-surface-container text-light-on-surface-variant group-hover:bg-light-primary group-hover:text-light-on-primary',
+                ]}
+              >
+                {project.effect === 'oscilloscope' && (
+                  <span
+                    class="w-2 h-2 rounded-full bg-light-outline group-hover:bg-success group-hover:animate-pulse transition-colors"
+                    aria-hidden="true"
+                  ></span>
+                )}
+                {project.badgeIcon && (
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">
+                    {project.badgeIcon}
+                  </span>
+                )}
+                <span class="group-hover:hidden">{project.badgeIdle}</span>
+                <span
+                  class:list={[
+                    'hidden group-hover:inline',
+                    project.effect === 'oscilloscope' && 'text-success font-semibold',
+                  ]}
+                >
+                  {project.badgeHover}
+                </span>
+              </span>
+            </header>
+
+            {/* Visual según el tipo de efecto de la tarjeta */}
+            {project.effect === 'oscilloscope' ? (
+              <div class="w-full h-56 rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col justify-between">
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                  <span>OSCILOSCOPIO DE LÍNEA</span>
+                  <span class="group-hover:text-light-primary transition-colors">
+                    50 Hz · SINUSOIDAL
+                  </span>
+                </div>
+
+                <svg class="w-full h-24" viewBox="0 0 360 80" fill="none" aria-hidden="true">
+                  <line
+                    x1="0"
+                    y1="40"
+                    x2="360"
+                    y2="40"
+                    stroke="#DDC1B4"
+                    stroke-width="1"
+                    stroke-dasharray="4 4"
+                  ></line>
+                  <path
+                    d="M8 40 H90 L110 38 L130 42 L150 40 H352"
+                    stroke="#8A7267"
+                    stroke-width="2"
+                    class="opacity-100 group-hover:opacity-20 transition-opacity duration-300"
+                  ></path>
+                  <path
+                    d="M8 40 C 32 10, 56 10, 80 40 C 104 70, 128 70, 152 40 C 176 10, 200 10, 224 40 C 248 70, 272 70, 296 40 C 320 10, 344 10, 352 40"
+                    stroke="#15803D"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    class="osc-wave-active"
+                  ></path>
+                  <circle
+                    cx="352"
+                    cy="40"
+                    r="4"
+                    fill="#8A7267"
+                    class="group-hover:fill-success transition-colors"
+                  ></circle>
+                </svg>
+
+                <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+                  <span class="group-hover:hidden">LECTURA EN REPOSO</span>
+                  <span class="hidden group-hover:inline text-light-primary">
+                    SEÑAL LIMPIA · SIN FUGAS
+                  </span>
+                  <span>TIERRA &lt; 10 Ω</span>
+                </div>
+              </div>
+            ) : (
+              <div class="relative w-full h-56 rounded-sm overflow-hidden border border-light-outline-variant">
+                <img
+                  src={project.imageUrl}
+                  alt={project.imageAlt ?? project.title}
+                  class:list={[
+                    'w-full h-full object-cover transition-all duration-500',
+                    project.effect === 'light-switch' &&
+                      'grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-105',
+                    project.effect === 'circuit-border' &&
+                      'grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100',
+                    project.effect === 'day-night' &&
+                      'grayscale contrast-125 brightness-105 group-hover:grayscale-0 group-hover:brightness-50 group-hover:contrast-125',
+                  ]}
+                />
+
+                {project.effect === 'light-switch' && (
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
+                    style="background: radial-gradient(circle at 52% 28%, rgba(229, 154, 26, 0.55) 0%, rgba(190, 86, 23, 0.25) 38%, transparent 72%);"
+                  ></div>
+                )}
+
+                {project.effect === 'circuit-border' && (
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 bg-light-tertiary/10 opacity-100 group-hover:opacity-0 transition-opacity duration-500"
+                  ></div>
+                )}
+
+                {project.effect === 'day-night' && (
+                  <div
+                    aria-hidden="true"
+                    class="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 mix-blend-screen"
+                    style="background: radial-gradient(circle at 26% 48%, rgba(229, 154, 26, 0.85) 0%, rgba(190, 86, 23, 0.35) 18%, transparent 38%), radial-gradient(circle at 72% 46%, rgba(229, 154, 26, 0.85) 0%, rgba(190, 86, 23, 0.35) 18%, transparent 38%), radial-gradient(circle at 48% 82%, rgba(229, 154, 26, 0.75) 0%, rgba(190, 86, 23, 0.28) 20%, transparent 42%);"
+                  ></div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty relative">
+            {project.description}
+          </p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
